@@ -9,7 +9,7 @@
 
 var VIDEO = {
   gempa: {
-    nama: "🫨 Gempa Bumi",
+    nama: "{{quake}} Gempa Bumi",
     video: [
       { tema: 1, judul: "Tanda-tanda sebelum gempa",     link: "https://www.youtube.com/shorts/ivtcAhEvu2U?si=kUr0hekf9Dk-0-U-" },
       { tema: 2, judul: "Mitigasi sebelum gempa",        link: "" },
@@ -18,7 +18,7 @@ var VIDEO = {
     ]
   },
   gunung: {
-    nama: "🌋 Gunung Api",
+    nama: "{{volcano}} Gunung Api",
     video: [
       { tema: 1, judul: "Tanda-tanda sebelum erupsi",    link: "https://www.youtube.com/shorts/2vg97A7tdn8?si=4WbdjTKWyOUR_1q-" },
       { tema: 2, judul: "Mitigasi sebelum erupsi",       link: "" },
@@ -27,7 +27,7 @@ var VIDEO = {
     ]
   },
   tsunami: {
-    nama: "🌊 Tsunami",
+    nama: "{{wave}} Tsunami",
     video: [
       { tema: 1, judul: "Tanda-tanda sebelum tsunami",   link: "https://www.youtube.com/shorts/Mnx1Pkx2PHo?si=1y1aiF2HsYydX2zI" },
       { tema: 2, judul: "Mitigasi sebelum tsunami",      link: "" },

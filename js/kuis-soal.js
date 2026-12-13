@@ -9,7 +9,7 @@
 
 var KUIS = [
   {
-    id: "gunung1", bencana: "gunung", tema: 1, ikon: "🌋",
+    id: "gunung1", bencana: "gunung", tema: 1, ikon: "{{volcano}}",
     judul: "Kenali Tanda Gunung Api Akan Meletus",
     soal: [
       {"q": "Apa yang dimaksud dengan peningkatan aktivitas gunung api?", "o": ["Gunung api sudah pasti meletus dalam waktu dekat", "Magma dan gas di dalam gunung mulai bergerak naik, sehingga kondisi gunung berubah dari normalnya", "Gunung api berhenti mengeluarkan asap", "Suhu udara di sekitar gunung turun drastis"], "a": 1, "e": ""},
@@ -25,7 +25,7 @@ var KUIS = [
     ]
   },
   {
-    id: "gunung3", bencana: "gunung", tema: 3, ikon: "🌋",
+    id: "gunung3", bencana: "gunung", tema: 3, ikon: "{{volcano}}",
     judul: "Menyelamatkan Diri Saat Gunung Api Meletus",
     soal: [
       {"q": "Apa langkah pertama ketika menerima informasi erupsi atau perintah evakuasi?", "o": ["Menunggu sampai melihat letusan dengan mata sendiri", "Pulang dulu untuk mengambil barang berharga", "Tetap tenang, pantau info resmi PVMBG dan BPBD, lalu ikuti arahan petugas", "Mendekati kawah untuk memastikan kondisi gunung"], "a": 2, "e": ""},
@@ -41,7 +41,7 @@ var KUIS = [
     ]
   },
   {
-    id: "gempa1", bencana: "gempa", tema: 1, ikon: "🫨",
+    id: "gempa1", bencana: "gempa", tema: 1, ikon: "{{quake}}",
     judul: "Bisakah Gempa Bumi Diketahui Sebelumnya?",
     soal: [
       {"q": "Apa penyebab terjadinya gempa bumi tektonik?", "o": ["Perubahan cuaca yang sangat panas", "Gelombang laut yang menghantam pantai", "Lempeng bumi yang terus bergerak membuat tekanan menumpuk, lalu energinya dilepaskan tiba-tiba", "Getaran dari kendaraan dan bangunan tinggi"], "a": 2, "e": ""},
@@ -57,7 +57,7 @@ var KUIS = [
     ]
   },
   {
-    id: "gempa3", bencana: "gempa", tema: 3, ikon: "🫨",
+    id: "gempa3", bencana: "gempa", tema: 3, ikon: "{{quake}}",
     judul: "Menyelamatkan Diri Saat Gempa Bumi",
     soal: [
       {"q": "Apa yang harus dilakukan di dalam ruangan ketika guncangan gempa masih terjadi?", "o": ["Tetap tenang dan jangan langsung berlari keluar", "Berlari keluar secepat mungkin", "Naik lift untuk turun ke lantai dasar", "Berdiri di dekat jendela agar bisa melihat keadaan luar"], "a": 0, "e": ""},
@@ -73,7 +73,7 @@ var KUIS = [
     ]
   },
   {
-    id: "tsunami1", bencana: "tsunami", tema: 1, ikon: "🌊",
+    id: "tsunami1", bencana: "tsunami", tema: 1, ikon: "{{wave}}",
     judul: "Kenali Tanda-tanda Tsunami",
     soal: [
       {"q": "Apa yang dimaksud dengan tsunami?", "o": ["Ombak besar yang selalu muncul saat angin kencang", "Rangkaian gelombang laut besar yang terjadi saat dasar laut berubah tiba-tiba", "Banjir yang terjadi karena hujan deras di kota", "Pasang air laut yang terjadi setiap malam"], "a": 1, "e": ""},
@@ -89,7 +89,7 @@ var KUIS = [
     ]
   },
   {
-    id: "tsunami3", bencana: "tsunami", tema: 3, ikon: "🌊",
+    id: "tsunami3", bencana: "tsunami", tema: 3, ikon: "{{wave}}",
     judul: "Menyelamatkan Diri dari Tsunami",
     soal: [
       {"q": "Kapan masyarakat pesisir harus segera evakuasi setelah merasakan gempa?", "o": ["Setelah mendengar sirene dari petugas", "Begitu guncangan berhenti, jika gempanya kuat, atau lemah tapi lama", "Setelah melihat air laut surut", "Keesokan harinya, setelah keadaan jelas"], "a": 1, "e": ""},

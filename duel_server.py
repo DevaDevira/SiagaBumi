@@ -21,7 +21,7 @@ DIR = os.path.dirname(os.path.abspath(__file__))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 N, QT, RV, ST = 7, 10.0, 3.2, 4.5   # jumlah soal, detik per soal, detik pembahasan, detik layar VS
 GONE = 8.0                           # detik tanpa kabar = dianggap keluar
-AVS = ["🦊", "🐯", "🐼", "🐸", "🦉", "🐨", "🐵", "🐲"]
+AVS = ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8"]  # kode avatar, gambarnya di js/icons.js
 LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ"
 TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png",
          ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".webp": "image/webp"}

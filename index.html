@@ -6,13 +6,24 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/duel.css">
 <link rel="stylesheet" href="css/siaga72.css">
+<link rel="stylesheet" href="css/agais.css">
+<script src="js/icons.js"></script>
 </head><body>
+<aside class="side-l" aria-label="Status gunung api dan menu">
+<div class="sg" id="sg"></div>
+<nav class="snav" aria-label="Menu utama"></nav>
+</aside>
 <div class="w">
 <section id="home"></section><section id="risk" hidden></section><section id="acad" hidden></section><section id="me" hidden></section><section id="duel" hidden></section><section id="s72" hidden></section>
 <p class="note">Prototipe edukasi, bukan kanal peringatan resmi PVMBG. Data gunung api saat ini adalah <b>data contoh</b> dari dokumentasi MAGMA Open API V2 (sumber: MAGMA Indonesia, PVMBG), laporan 4–5 Desember 2026, bukan status terkini. Peringatan dan informasi resmi: <a href="https://magma.esdm.go.id" target="_blank" rel="noopener">MAGMA</a>, <a href="https://www.bmkg.go.id" target="_blank" rel="noopener">BMKG</a>, <a href="https://bnpb.go.id" target="_blank" rel="noopener">BNPB</a>. Darurat: 112.</p></div>
-<nav><button data-s="home" aria-selected="true"><span>🏠</span>Beranda</button><button data-s="risk"><span>📍</span>Kenali Risikomu</button><button data-s="acad"><span>🎓</span>Academy</button><button data-s="duel"><span>⚔️</span>Duel</button><button data-s="me"><span>🏅</span>Progres</button></nav>
-<div id="pop" class="ov" hidden><div class="pm" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="pe" id="pe">💡</div><p class="note">Tahukah kamu?</p><h2 id="pt"></h2><p id="pb"></p><p class="pa" id="pa"></p><p style="margin-top:12px"><button class="btn" id="pc" data-a="pc" hidden></button><button class="btn s" data-a="pn">Fakta lain</button><button class="btn s" id="pcl" data-a="px">Tutup</button></p></div></div>
-<button id="fab" class="fab" data-a="pf" aria-label="Tahukah kamu? Buka fakta menarik">💡</button>
+<aside class="side-r" aria-label="Agais, pemandu SiagaBumi"><div id="agais"></div></aside>
+<nav class="bnav" aria-label="Menu"></nav>
+<script>
+// Menu: [halaman, ikon, label bar bawah (HP), label menu samping (laptop)]
+(function(){var M=[["home","home","Beranda","Beranda"],["risk","pin","Kenali Risikomu","Kenali Risikomu"],["acad","cap","Academy","Disaster Academy"],["duel","swords","Duel","Duel Siaga"],["s72","telescope","","Pos Pengamatan"],["me","medal","Progres","Progres"]];
+document.querySelector(".bnav").innerHTML=M.filter(function(m){return m[2]}).map(function(m){return'<button data-s="'+m[0]+'"'+(m[0]=="home"?' aria-selected="true"':"")+"><span>"+ic(m[1])+"</span>"+m[2]+"</button>"}).join("");
+document.querySelector(".snav").innerHTML=M.map(function(m){return'<button data-s="'+m[0]+'"'+(m[0]=="home"?' aria-selected="true"':"")+">"+ic(m[1])+"<span>"+m[3]+"</span></button>"}).join("")})();
+</script>
 <script src="js/data.js"></script>
 <script src="js/content.js"></script>
 <script src="js/video.js"></script>
@@ -21,4 +32,6 @@
 <script src="js/duel-soal.js"></script>
 <script src="js/duel.js"></script>
 <script src="js/siaga72.js"></script>
+<script src="js/side.js"></script>
+<script src="js/agais.js"></script>
 </body></html>
