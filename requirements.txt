@@ -1,0 +1,2 @@
+# SiagaBumi hanya memakai pustaka standar Python 3 (tidak ada library pihak ketiga).
+# File ini sengaja kosong; dibutuhkan oleh Render saat build.

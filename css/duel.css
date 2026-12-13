@@ -1,0 +1,177 @@
+/* Duel Siaga: tampilan arena game. Selalu gelap, tidak ikut mode terang. */
+#duel{margin:-16px -16px 10px}
+@media(min-width:792px){#duel{margin:0 0 10px}#duel .dz{border-radius:24px}}
+.in-duel .fab{display:none}
+.dz{position:relative;overflow:hidden;min-height:calc(100vh - 92px);min-height:calc(100dvh - 92px);color:#fff;padding:14px 16px 28px;
+ background:radial-gradient(120% 70% at 0% -10%,#7c3aed 0,transparent 55%),radial-gradient(90% 60% at 110% 110%,#ea580c 0,transparent 55%),linear-gradient(165deg,#120a2e 0,#241056 50%,#36103f 100%)}
+.dz *{box-sizing:border-box}
+.dz-in{position:relative;z-index:1;max-width:620px;margin:0 auto}
+.dz h2,.dz h3{color:#fff}.dz h3{margin:0 0 4px;font-size:1.05rem}
+.dz code{background:rgba(255,255,255,.14);padding:1px 6px;border-radius:6px;font-size:.85em}
+
+/* dekorasi melayang */
+.dz-deco i{position:absolute;font-style:normal;font-size:2.8rem;opacity:.09;animation:dzf 9s ease-in-out infinite;pointer-events:none}
+.dz-deco i:nth-child(1){top:7%;left:5%}.dz-deco i:nth-child(2){top:18%;right:6%;animation-delay:-2s}
+.dz-deco i:nth-child(3){top:48%;left:-2%;animation-delay:-4s}.dz-deco i:nth-child(4){top:62%;right:3%;animation-delay:-1s}
+.dz-deco i:nth-child(5){bottom:8%;left:18%;animation-delay:-6s}.dz-deco i:nth-child(6){bottom:16%;right:24%;animation-delay:-3s}
+
+/* lobby */
+.dz-top,.dz-bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dz-chip{font-size:.78rem;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.dz-ic{background:rgba(255,255,255,.12);border:0;border-radius:50%;width:40px;height:40px;font-size:1.1rem;cursor:pointer;color:#fff}
+.dz-title{font-size:clamp(2.3rem,10vw,3.5rem);font-weight:900;letter-spacing:.03em;text-align:center;margin:20px 0 4px;line-height:1.05;
+ background:linear-gradient(90deg,#ffd23f,#ff8a3d 50%,#ff5d8f);-webkit-background-clip:text;background-clip:text;color:transparent;animation:dzglow 3s ease-in-out infinite}
+.dz-sub{text-align:center;color:#dcd5f7;margin:0 auto 16px;max-width:440px}
+.dz-sub b{color:#ffd23f}
+.dz-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;margin-bottom:12px;backdrop-filter:blur(8px)}
+.dz-lb{font-size:.74rem;color:#cfc8f0;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+.dz-inp{width:100%;font:inherit;font-size:1.05rem;font-weight:700;color:#fff;background:rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;outline:none;transition:border-color .2s}
+.dz-inp:focus{border-color:#ffd23f}.dz-inp::placeholder{color:rgba(255,255,255,.4)}
+.dz-avs{display:grid;grid-template-columns:repeat(8,minmax(0,46px));gap:6px;margin-top:12px;justify-content:center}
+.dz-av{width:100%;aspect-ratio:1;font-size:clamp(1.15rem,5vw,1.5rem)!important;border-radius:50%;font-size:1.5rem;border:2px solid transparent;background:rgba(255,255,255,.1);cursor:pointer;transition:transform .15s,background .2s;padding:0}
+.dz-av:hover{transform:scale(1.08)}
+.dz-av.on{border-color:#ffd23f;background:rgba(255,210,63,.22);transform:scale(1.14);box-shadow:0 0 0 4px rgba(255,210,63,.18),0 0 18px rgba(255,210,63,.45)}
+.dz-modes{display:grid;gap:10px;margin-bottom:12px}
+.dz-mode{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border:0;border-radius:18px;padding:14px 16px;color:#fff;font:inherit;cursor:pointer;
+ box-shadow:0 8px 24px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .15s;animation:dzin .45s backwards}
+.dz-mode:nth-child(2){animation-delay:.07s}.dz-mode:nth-child(3){animation-delay:.14s}
+.dz-mode:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}.dz-mode:active{transform:scale(.98)}
+.dz-mode .mi{font-size:1.9rem;width:54px;height:54px;display:grid;place-items:center;background:rgba(255,255,255,.2);border-radius:15px;flex:none}
+.dz-mode b{display:block;font-size:1.12rem}.dz-mode small{opacity:.92;font-size:.85rem}
+.dz-mode .ar{margin-left:auto;font-size:1.8rem;opacity:.75}
+.c1{background:linear-gradient(135deg,#06b6d4,#3b82f6)}.c2{background:linear-gradient(135deg,#ec4899,#8b5cf6)}.c3{background:linear-gradient(135deg,#22c55e,#0d9488)}
+.dz-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.dz-st{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:9px 4px;text-align:center}
+.dz-st b{display:block;font-size:1.15rem;white-space:nowrap}.dz-st small{font-size:.68rem;color:#cfc8f0}
+.dz-how{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 14px;font-size:.9rem}
+.dz-how summary{cursor:pointer;font-weight:700}.dz-how ul{margin:8px 0 2px;padding-left:18px;color:#e4defc}.dz-how li{margin-bottom:4px}
+.dz-btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:1rem;color:#fff;cursor:pointer;margin-top:9px;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .12s}
+.dz-btn:hover{transform:translateY(-2px)}.dz-btn:active{transform:scale(.98)}.dz-btn:disabled{opacity:.6;cursor:default;transform:none}
+.dz-btn.ghost{background:rgba(255,255,255,.12);box-shadow:none}
+.dz-back{background:none;border:0;color:#dcd5f7;font:inherit;font-weight:600;cursor:pointer;padding:6px 0}
+.dz-h2{font-size:1.5rem;margin:8px 0 10px}
+.dz-mut{color:#cfc8f0;font-size:.92rem;margin:0 0 6px}
+.dz-code{text-align:center;font-size:1.8rem;letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;margin-top:6px}
+.dz-url{background:rgba(255,210,63,.1);border:1px dashed rgba(255,210,63,.55);border-radius:14px;padding:10px 12px;font-size:.86rem;margin:10px 0 12px;text-align:left}
+.dz-url b{display:block;font-size:1.1rem;color:#ffd23f;word-break:break-all;margin-top:3px}
+
+/* menunggu */
+.dz-center{text-align:center;padding-top:10px}
+.dz-codebig{display:flex;gap:9px;justify-content:center;margin:16px 0}
+.dz-codebig span{width:62px;height:78px;display:grid;place-items:center;font-size:2.5rem;font-weight:900;background:#fff;color:#2a1260;border-radius:14px;box-shadow:0 6px 0 #a78bfa,0 10px 24px rgba(0,0,0,.35);animation:dzpop .45s backwards}
+.dz-codebig span:nth-child(2){animation-delay:.08s}.dz-codebig span:nth-child(3){animation-delay:.16s}.dz-codebig span:nth-child(4){animation-delay:.24s}
+.dz-radar{position:relative;width:180px;height:180px;margin:26px auto 10px}
+.dz-radar span{position:absolute;inset:0;border-radius:50%;border:3px solid #3ad0ff;animation:dzping 2.1s ease-out infinite;opacity:0}
+.dz-radar span:nth-child(2){animation-delay:.7s}.dz-radar span:nth-child(3){animation-delay:1.4s}
+.dz-radar b{position:absolute;inset:38px;border-radius:50%;display:grid;place-items:center;font-size:3.2rem;background:linear-gradient(135deg,#06b6d4,#3b82f6);box-shadow:0 0 40px rgba(58,208,255,.6);animation:dzbounce 2s ease-in-out infinite}
+.dz-wait{display:inline-flex;align-items:center;gap:8px;color:#dcd5f7;font-weight:600}
+.dz-wait .dot{width:10px;height:10px;border-radius:50%;background:#7cf29c;animation:dzbl 1s infinite}
+
+/* layar VS */
+.dz-vs{display:flex;align-items:center;justify-content:center;padding:0}
+.vs-l,.vs-r{position:absolute;top:0;bottom:0;width:56%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px 12% 12px 12px}
+.vs-l{left:0;background:linear-gradient(135deg,#0891b2,#1d4ed8);clip-path:polygon(0 0,100% 0,78% 100%,0 100%);animation:dzinl .55s cubic-bezier(.2,1.3,.4,1) both}
+.vs-r{right:0;padding:12px 12px 12px 12%;background:linear-gradient(135deg,#be185d,#7c3aed);clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);animation:dzinr .55s cubic-bezier(.2,1.3,.4,1) both}
+.vs-av{font-size:4rem;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);box-shadow:0 0 0 6px rgba(255,255,255,.14),0 12px 30px rgba(0,0,0,.3)}
+.vs-l b,.vs-r b{font-size:1.25rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-l small,.vs-r small{opacity:.85;text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:800}
+.vs-mid{position:relative;z-index:2;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:2.7rem;font-weight:900;color:#2a1260;
+ background:radial-gradient(circle,#fff3b0,#ffd23f 45%,#ff8a3d);box-shadow:0 0 0 8px rgba(255,255,255,.22),0 0 70px rgba(255,210,63,.85);animation:dzvs .6s .35s cubic-bezier(.2,1.6,.4,1) both}
+.vs-mid.cd{font-size:3.4rem;animation:none}.vs-mid.bump{animation:dzbump .55s cubic-bezier(.2,1.6,.4,1)}
+.vs-tip{position:absolute;bottom:20px;left:16px;right:16px;text-align:center;z-index:2;font-weight:700;background:rgba(0,0,0,.38);padding:9px 12px;border-radius:12px;margin:0;animation:dzin .4s .6s backwards}
+
+/* arena soal */
+.dz-hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:8px 0 10px}
+.dz-p{display:flex;align-items:center;gap:8px;position:relative;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:6px 8px}
+.dz-p.op{flex-direction:row-reverse;text-align:right}
+.dz-pa{position:relative;font-size:1.55rem;width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center}
+.me .dz-pa{background:linear-gradient(135deg,#06b6d4,#3b82f6);box-shadow:0 0 0 3px rgba(58,208,255,.35)}
+.op .dz-pa{background:linear-gradient(135deg,#ec4899,#8b5cf6);box-shadow:0 0 0 3px rgba(255,93,143,.35)}
+.dz-ok{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#22c55e;color:#fff;font-size:.72rem;display:grid;place-items:center;border:2px solid #241056;animation:dzpop .3s}
+.dz-ok[hidden]{display:none}
+.dz-pi{min-width:0}.dz-pn{font-size:.76rem;color:#dcd5f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dz-ps{font-size:1.4rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.dz-ps.up{animation:dzbump .5s}
+.dz-tm{position:relative;width:66px;height:66px}
+.dz-tm svg{width:66px;height:66px;transform:rotate(-90deg);filter:drop-shadow(0 0 8px rgba(124,242,156,.4))}
+.dz-tm circle{fill:rgba(0,0,0,.2);stroke-width:6}.tr{stroke:rgba(255,255,255,.14)}
+.tf{fill:none!important;stroke:#7cf29c;stroke-linecap:round;stroke-dasharray:176;transition:stroke .3s}.tf.hot{stroke:#ff5d5d}
+.dz-tm b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.45rem;font-weight:900}
+.dz-float{position:absolute;top:-4px;left:50%;font-weight:900;color:#ffd23f;font-size:1.25rem;animation:dzup 1.25s ease-out forwards;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.6);z-index:3}
+.dz-dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.dz-dots i{width:28px;height:8px;border-radius:6px;background:rgba(255,255,255,.18);transition:background .3s}
+.dz-dots i.ok{background:#22c55e}.dz-dots i.no{background:#ef4444}.dz-dots i.cur{background:#ffd23f;animation:dzbl 1s infinite}
+.dz-dots i.x2{box-shadow:0 0 0 2px rgba(255,210,63,.7)}
+.dz-q{background:#fff;color:#1e1446;border-radius:20px;padding:16px 16px 18px;box-shadow:0 12px 32px rgba(0,0,0,.38);margin-bottom:12px;animation:dzpop .4s}
+.dz-qh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.dz-cat{font-size:.8rem;font-weight:800;color:#6d28d9;background:#ede9fe;border-radius:999px;padding:3px 10px}
+.dz-x2{font-size:.74rem;font-weight:900;color:#fff;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:999px;padding:3px 10px;animation:dzglow 1.2s infinite}
+.dz-qt{font-size:1.22rem;font-weight:800;line-height:1.35;margin:0}
+.dz-opts{display:grid;gap:10px}
+@media(min-width:560px){.dz-opts{grid-template-columns:1fr 1fr}}
+.dz-o{position:relative;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:16px;padding:13px 12px;min-height:64px;color:#fff;font:inherit;font-weight:700;font-size:1rem;line-height:1.3;cursor:pointer;
+ box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .12s,opacity .25s,filter .25s,box-shadow .2s;animation:dzin .35s backwards}
+.dz-o:nth-child(2){animation-delay:.05s}.dz-o:nth-child(3){animation-delay:.1s}.dz-o:nth-child(4){animation-delay:.15s}
+.dz-o i{font-style:normal;width:32px;height:32px;flex:none;display:grid;place-items:center;background:rgba(0,0,0,.2);border-radius:9px;font-size:.95rem;font-weight:900}
+.dz-o:hover:not(:disabled){transform:translateY(-2px)}
+.dz-o:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.dz-o:disabled{cursor:default}
+.o0{background:linear-gradient(135deg,#ef4444,#e11d48)}.o1{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.o2{background:linear-gradient(135deg,#f59e0b,#d97706)}.o3{background:linear-gradient(135deg,#14b8a6,#0d9488)}
+.dz-o.dim{opacity:.32;filter:saturate(.35)}
+.dz-o.sel{box-shadow:0 0 0 3px #fff,0 5px 0 rgba(0,0,0,.28)}
+.dz-o.good{opacity:1;filter:none;background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 0 0 3px #bbf7d0,0 0 26px rgba(34,197,94,.75);animation:dzpop .35s}
+.dz-o.good i{background:#fff;color:#15803d}
+.dz-o.bad{opacity:1;filter:none;background:linear-gradient(135deg,#991b1b,#7f1d1d);box-shadow:0 0 0 3px #fecaca;animation:dzshake .45s}
+.dz-o.bad i{background:#fff;color:#b91c1c}
+.dz-pk{margin-left:auto;display:flex;gap:3px;font-style:normal;flex:none}
+.dz-pk span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:1.05rem;background:#fff;animation:dzpop .35s}
+.dz-pk .pk-me{box-shadow:0 0 0 3px #3ad0ff}.dz-pk .pk-op{box-shadow:0 0 0 3px #ff5d8f}
+.dz-o.opx{opacity:.8;filter:saturate(.6);box-shadow:0 0 0 3px rgba(255,93,143,.8)}
+.dz-fb{min-height:26px;text-align:center;font-weight:800;margin:14px 0 0;font-size:1.08rem}
+.dz-ex{background:rgba(255,255,255,.1);border-left:4px solid #ffd23f;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.93rem;line-height:1.45;animation:dzin .35s}
+
+/* hasil */
+.dz-res{text-align:center;padding-top:6px}
+.dz-crown{font-size:4.6rem;line-height:1.1;animation:dzbounce 1.4s ease-in-out infinite;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4))}
+.dz-res h1{font-size:clamp(2.5rem,11vw,3.8rem);font-weight:900;margin:2px 0 4px;letter-spacing:.04em;animation:dzpop .5s}
+.win h1{background:linear-gradient(90deg,#ffd23f,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lose h1{color:#fda4af}.draw h1{color:#c4b5fd}.abort h1{font-size:2.1rem;color:#e2e8f0}
+.dz-final{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:18px 0 8px}
+.dz-fc{flex:1;max-width:210px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 10px;position:relative;animation:dzin .45s backwards}
+.dz-fc:last-child{animation-delay:.12s}
+.dz-fc.top{background:linear-gradient(160deg,rgba(255,210,63,.32),rgba(255,138,61,.14));border-color:#ffd23f;box-shadow:0 0 30px rgba(255,210,63,.3)}
+.dz-cr{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:1.7rem;animation:dzbounce 1.4s infinite}
+.dz-fc .a{font-size:2.5rem}.dz-fc small{color:#dcd5f7;text-transform:uppercase;letter-spacing:.12em;font-size:.66rem;font-weight:800}
+.dz-fc .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dz-fc b{display:block;font-size:2rem;font-weight:900;font-variant-numeric:tabular-nums}
+.dz-vsm{align-self:center;font-weight:900;color:#ffd23f}
+.dz-streak{font-weight:800;color:#ffd23f;margin:6px 0}
+.dz-rv{text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:10px 14px;margin:14px 0 6px}
+.dz-rv summary{font-weight:800;cursor:pointer}
+.dz-ri{border-top:1px solid rgba(255,255,255,.12);padding:9px 0;font-size:.9rem}.dz-ri:first-of-type{margin-top:8px}
+.dz-ri p{margin:4px 0 0;color:#ebe6ff}.dz-ri .dz-e{color:#cfc8f0;font-size:.85rem}
+.dz-rmi{min-height:22px;font-weight:700;color:#ffd23f;margin:8px 0 0}
+.dz-cf{position:absolute;left:0;top:0;pointer-events:none;z-index:5}
+
+.dz-toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:60;background:#1e1446;color:#fff;border:1px solid rgba(255,255,255,.22);padding:11px 16px;border-radius:14px;
+ box-shadow:0 12px 32px rgba(0,0,0,.45);font-weight:600;max-width:92vw;width:max-content;text-align:center;animation:dzin .3s}
+
+/* ajakan duel di beranda dan Academy */
+.duelcta{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#241056,#6d28d9 60%,#db2777);color:#fff;border:0;position:relative;overflow:hidden}
+.duelcta h2{color:#fff;margin-bottom:2px}.duelcta p{margin:0 0 8px;opacity:.95}
+.duelcta .big{font-size:2.6rem;flex:none;animation:dzbounce 2.4s ease-in-out infinite}
+.duelcta .btn{background:#ffd23f;color:#241056}
+
+@keyframes dzf{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(6deg)}}
+@keyframes dzglow{0%,100%{filter:drop-shadow(0 3px 12px rgba(255,138,61,.35))}50%{filter:drop-shadow(0 3px 22px rgba(255,138,61,.75))}}
+@keyframes dzin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes dzpop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes dzping{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+@keyframes dzbl{50%{opacity:.35}}
+@keyframes dzbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dzinl{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes dzinr{from{transform:translateX(100%)}to{transform:none}}
+@keyframes dzvs{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+@keyframes dzbump{0%{transform:scale(1.7)}100%{transform:scale(1)}}
+@keyframes dzshake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes dzup{0%{transform:translate(-50%,10px);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-38px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.dz *,.duelcta *{animation:none!important;transition:none!important}}
