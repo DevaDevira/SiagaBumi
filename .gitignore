@@ -1,0 +1,11 @@
+# Rahasia: jangan pernah di-upload
+magma.env
+magma_token.txt
+.env
+
+# File sampah Python
+__pycache__/
+*.pyc
+
+# magma_cache.json SENGAJA ikut di-upload: isinya data gunung publik (tanpa kunci)
+# beserta waktu pembaruannya, dipakai sebagai cadangan kalau MAGMA tidak bisa diakses.
