@@ -74,18 +74,6 @@ agar demo tetap jalan setelah key habis). Frontend tidak perlu diubah.
 3. Kunci tidak pernah dikirim ke browser. File `.env`, `.json`, `.txt`, `.py` tidak bisa diakses lewat web.
 4. `magma.env` dan `magma_token.txt` tidak boleh di-upload (sudah ada di `.gitignore`).
 
-## Deploy online (Hugging Face Spaces, Docker)
-Server ini harus jalan terus (room Duel disimpan di memori, data MAGMA diambil berkala), jadi dipasang sebagai
-container Docker, bukan di hosting serverless. Frontend ikut disajikan oleh server yang sama.
-- Buat Space baru dengan SDK **Docker** (Blank), hardware CPU basic (gratis), visibility Public.
-- Upload kode beserta `Dockerfile` (tanpa `README.md`, karena README milik Space berisi konfigurasi Space).
-- Isi kunci di Settings > Variables and secrets sebagai **Secret**: `MAGMA_TOKEN` (wajib), `MAGMA_APP_ID` dan
-  `MAGMA_SECRET_KEY` (cadangan). Lihat `.env.example`.
-- Server berjalan di port 7860 (diatur di `Dockerfile`), HTTPS disediakan otomatis oleh Hugging Face.
-- `Dockerfile` hanya memakai image resmi `python:3.12-slim`, sehingga aplikasi yang sama juga bisa dijalankan di
-  server mana pun yang mendukung Docker (misalnya server milik PVMBG): `docker build -t siagabumi .` lalu
-  `docker run -p 8000:7860 -e MAGMA_TOKEN=... siagabumi`.
-
 ## Komponen dan dependensi
 - Python 3.12 (pustaka standar saja), lisensi PSF. Image Docker: `python:3.12-slim` (Docker Official Image, open source). Tidak ada library, framework, atau paket npm/pip pihak ketiga.
 - Frontend: HTML, CSS, JavaScript murni, tanpa library.
