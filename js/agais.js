@@ -144,6 +144,13 @@ window.agFact=function(i,force){if(force){if(!wide()||A.open){open(fact(i));retu
  A.nf=(i-1+FP.length)%FP.length;tick()};
 window.agSec=function(s){secPose(s);if(s=="duel"||s=="s72")hideBub()};
 window.agLoc=function(){secPose(S.s);var t=volTop().items[0];if(t&&!A.open&&S.s!="duel"&&S.s!="s72")bub("Gunung terdekat darimu: <b>G. "+esc(t.v[1])+"</b> "+lvb(t.v[2])+", ±"+Math.round(t.d)+" km."+'<span class="ag-full">'+act("{{help}} Apa artinya?","q:level")+"</span>",18000)};
+// Baris tombol cepat: bisa digeser dengan drag mouse dan roda mouse (di HP cukup swipe).
+(function(){var d=null,t=0;
+ document.addEventListener("pointerdown",function(e){var q=e.target.closest&&e.target.closest(".ag-q");if(q&&e.pointerType=="mouse"&&e.button==0)d={q:q,x:e.clientX,l:q.scrollLeft,m:false}});
+ document.addEventListener("pointermove",function(e){if(!d)return;var dx=e.clientX-d.x;if(Math.abs(dx)>4){d.m=true;d.q.classList.add("drag")}if(d.m)d.q.scrollLeft=d.l-dx});
+ document.addEventListener("pointerup",function(){if(d){d.q.classList.remove("drag");if(d.m)t=Date.now()}d=null});
+ document.addEventListener("click",function(e){if(Date.now()-t<250&&e.target.closest&&e.target.closest(".ag-q")){e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener("wheel",function(e){var q=e.target.closest&&e.target.closest(".ag-q");if(q&&q.scrollWidth>q.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){q.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})})();
 build();
 setTimeout(function(){if(!busy())bub("Hai, aku <b>Agais</b>! Mau cek gunung di dekatmu, atau tanya istilah bencana?"+'<span class="ag-full">'+act("{{volcano}} Gunung dekatku","q:status")+act("{{chat}} Tanya Agais","open")+"</span>",16000)},1600);
 setInterval(tick,50000);

@@ -55,7 +55,7 @@ function map(r,dr){var s=15,o='<svg class="po-map" viewBox="0 0 340 186" role="i
  return o+'<path class="vc" d="M158 170 L170 150 L182 170Z"/><text class="km" x="170" y="183">0 km</text></svg>'}
 
 // ---------- pembuka: Hari ini menurut MAGMA ----------
-function setup(){stop();G=null;if(U.vi<0||!V[U.vi])U.vi=defVi();
+function setup(){setPlay(0);stop();G=null;if(U.vi<0||!V[U.vi])U.vi=defVi();
  var c={1:0,2:0,3:0,4:0};V.forEach(function(v){c[v[2]]=(c[v[2]]||0)+1});
  var hot=V.map(function(v,i){return i}).filter(function(i){return V[i][2]>=3}).sort(function(a,b){return V[b][2]-V[a][2]});
  var ord=V.map(function(v,i){return i}).sort(function(a,b){return V[b][2]-V[a][2]||(V[a][1]>V[b][1]?1:-1)});
@@ -86,7 +86,7 @@ function start(){var L0=V[U.vi][2],pt=Math.random()<.55?"erupsi":"reda";
 function meters(){return'<div class="po-mt"><div title="Keselamatan warga">{{shield}} <small>Keselamatan</small><i><b style="width:'+G.safe+'%;background:#2f9e5b"></b></i>'+G.safe+'</div><div title="Kepercayaan warga">{{users}} <small>Kepercayaan</small><i><b style="width:'+G.trust+'%;background:#4c8dff"></b></i>'+G.trust+"</div></div>"}
 function bar(d,x,p){var tr=p?(x.v>p.v?'<em class="up">▲</em>':x.v<p.v?'<em class="dn">▼</em>':'<em>＝</em>'):"";
  return'<div class="po-ind"><div class="po-il"><span>'+d.e+" "+d.n+'</span><b>'+x.v+" <small>"+d.u+"</small> "+tr+'</b></div><div class="po-bar"><i style="width:'+Math.max(3,Math.round(x.f*100))+"%;background:"+LVC[x.l]+'"></i><s style="left:25%"></s><s style="left:50%"></s><s style="left:75%"></s></div></div>'}
-function day(){stop();var t=G.tr[G.d],rd=gen(t),pv=G.rd[G.d-1];G.rd[G.d]=rd;G.ph="day";G.end=Date.now()+TURN*1000;
+function day(){setPlay(1);stop();var t=G.tr[G.d],rd=gen(t),pv=G.rd[G.d-1];G.rd[G.d]=rd;G.ph="day";G.end=Date.now()+TURN*1000;
  R().innerHTML='<div class="po po-play"><div class="po-in">'+
  '<div class="po-top"><div><div class="po-lb">Hari '+(G.d+1)+" dari "+DAYS+'</div><b class="po-name">G. '+h(G.v[1])+'</b></div><div class="po-tm"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle id="poring" class="rg" cx="18" cy="18" r="15"/></svg><span id="pots">'+TURN+"</span></div></div>"+meters()+
  '<div class="po-grid"><div class="po-card"><div class="po-lb">{{chart}} Seismograf · langsung</div><canvas id="poseis" class="po-seis"></canvas>'+
@@ -113,7 +113,7 @@ function seis(rd){var c=document.getElementById("poseis");if(!c)return;var dp=wi
 function setLv(l){G.lv=l;[].forEach.call(R().querySelectorAll(".po-lv"),function(b){b.classList.toggle("on",+b.dataset.k==l)})}
 function setR(r){G.r=Math.max(0,Math.min(10,r));var e=document.getElementById("por");if(e)e.value=G.r;
  document.getElementById("porv").textContent=G.r+" km";document.getElementById("pomap").innerHTML=map(G.r)}
-function send(to){if(!G||G.ph!="day")return;stop();G.ph="res";
+function send(to){if(!G||G.ph!="day")return;stop();G.ph="res";setPlay(1);
  var t=G.tr[G.d],dr=DR[t],er=G.pt=="erupsi"&&G.d==DAYS-1,ds=0,dt=0,ln=[],rd=G.rd[G.d];
  VIL.forEach(function(v){if(v.d<=dr&&v.d>G.r){ds-=er?14:7;ln.push(["bad",v.n+" ("+v.p+" jiwa) masih di zona bahaya"+(er?" saat erupsi.":".")])}
   else if(v.d<=G.r&&v.d>dr+1.5){dt-=6;ln.push(["over",v.n+" mengungsi padahal belum perlu."])}});
@@ -133,7 +133,7 @@ function send(to){if(!G||G.ph!="day")return;stop();G.ph="res";
  '<div class="po-card"><div class="po-lb">{{bulb}} Kenapa Level '+t+"?</div><ul>"+top.map(function(d){return"<li><b>"+d.n+"</b> "+rd[d.k].v+" "+d.u+": "+d.w+".</li>"}).join("")+
  (rd.odd>=0?"<li>{{alert}} <b>"+IND[rd.odd].n+"</b> tidak sejalan dengan alat lain. Jangan memutuskan dari satu alat saja.</li>":"")+"</ul></div>"+
  '<button class="po-go" data-x="next">'+(G.d<DAYS-1?"Lanjut ke hari "+(G.d+2):"Lihat hasil tugas")+"</button></div></div>"}
-function end(){stop();G.ph="end";var sc=Math.round(G.safe*.55+G.trust*.45),st=sc>=85?3:sc>=65?2:sc>=40?1:0;
+function end(){setPlay(0);stop();G.ph="end";var sc=Math.round(G.safe*.55+G.trust*.45),st=sc>=85?3:sc>=65?2:sc>=40?1:0;
  if(sc>X.best)X.best=sc;sv();
  var n=near(),tv=n?V[n.i]:G.v,L=tv[2];U.pick=[];U.tl=L;
  var ks=Object.keys(TASK).sort(function(){return Math.random()-.5});

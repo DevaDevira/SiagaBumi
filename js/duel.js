@@ -96,7 +96,7 @@ function shell(inner,cls){return'<div class="dz'+(cls?" "+cls:"")+'">'+deco()+'<
 function mode(id,ic,t,s,c){return'<button class="dz-mode '+c+'" data-d="'+id+'"><span class="mi">'+ic+"</span><span><b>"+t+"</b><small>"+s+'</small></span><span class="ar">›</span></button>'}
 function stat(ic,v,l){return'<div class="dz-st"><b>'+ic+" "+v+"</b><small>"+l+"</small></div>"}
 
-function lobby(){stopTimers();D.v="lobby";
+function lobby(){setPlay(0);stopTimers();D.v="lobby";
  R().innerHTML=shell('<div class="dz-top"><span class="dz-chip" id="dzsv">'+svChip()+'</span><button class="dz-ic" data-d="mute" aria-label="Suara">'+(PF.mute?"{{mute}}":"{{sound}}")+"</button></div>"+
  '<h1 class="dz-title">{{swords}} DUEL SIAGA</h1><p class="dz-sub">Adu cepat dan tepat soal kesiapsiagaan bencana. 7 soal, 10 detik per soal, soal terakhir <b>poin ganda</b>!</p>'+
  '<div class="dz-card"><label class="dz-lb" for="dzn">Nama panggilanmu</label><input id="dzn" class="dz-inp" maxlength="14" autocomplete="off" placeholder="isi nama yang sopan" value="'+h(PF.name)+'"><div class="dz-avs">'+
@@ -106,23 +106,23 @@ function lobby(){stopTimers();D.v="lobby";
  '<details class="dz-how"><summary>{{help}} Cara main</summary><ul><li>Pilih jawaban secepat mungkin. Benar = 100 poin + bonus kecepatan sampai 100.</li><li>Jawaban salah tidak mengurangi poin.</li><li>Soal ke-7 bernilai poin ganda, jadi kesempatan membalikkan keadaan!</li><li>Mode online: semua pemain harus di WiFi atau hotspot yang sama, dan laptop menjalankan <code>duel_server.py</code>.</li></ul></details>');
  if(D.srv===null||D.srv===false)ping()}
 
-function roomMenu(){D.v="room";
+function roomMenu(){setPlay(0);D.v="room";
  R().innerHTML=shell('<button class="dz-back" data-d="lobby">← Kembali</button><h2 class="dz-h2">{{key}} Main dengan Teman</h2>'+urlBox()+
  '<div class="dz-card"><h3>Buat room baru</h3><p class="dz-mut">Kamu dapat kode 4 huruf untuk dibagikan ke temanmu.</p><button class="dz-btn c2" data-d="create">{{sparkle}} Buat Room</button></div>'+
  '<div class="dz-card"><h3>Punya kode dari teman?</h3><input id="dzc" class="dz-inp dz-code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" aria-label="Kode room"><button class="dz-btn c1" data-d="joincode">{{door}} Masuk Room</button></div>')}
 
-function waitScreen(){D.v="wait";
+function waitScreen(){setPlay(0);D.v="wait";
  if(D.pub)R().innerHTML=shell('<div class="dz-center"><div class="dz-radar"><span></span><span></span><span></span><b>'+avi(PF.av)+'</b></div><h2 class="dz-h2">Mencari lawan…</h2><p class="dz-mut" id="dzwt">Kalau belum ada lawan, Bot akan menemanimu dalam 45 detik</p><button class="dz-btn c3" data-d="botnow">{{robot}} Lawan Bot sekarang</button><button class="dz-btn ghost" data-d="cancel">Batal</button></div>');
  else R().innerHTML=shell('<div class="dz-center"><h2 class="dz-h2">Room siap! {{party}}</h2><p class="dz-mut">Bagikan kode ini ke temanmu. Ia pilih <b>Main dengan Teman</b>, lalu masukkan kodenya.</p><div class="dz-codebig">'+
  D.code.split("").map(function(c){return"<span>"+h(c)+"</span>"}).join("")+"</div>"+urlBox()+'<p class="dz-wait"><span class="dot"></span>Menunggu teman bergabung…</p><button class="dz-btn ghost" data-d="cancel">Batal</button></div>')}
 
-function vs(s){D.v="vs";D.lastN=-1;D.gid++;var me=s.players[s.me],op=s.players[1-s.me];
+function vs(s){setPlay(1);D.v="vs";D.lastN=-1;D.gid++;var me=s.players[s.me],op=s.players[1-s.me];
  R().innerHTML='<div class="dz dz-vs"><div class="vs-l"><div class="vs-av">'+avi(me.av)+"</div><b>"+h(me.name)+'</b><small>Kamu</small></div><div class="vs-r"><div class="vs-av">'+avi(op.av)+"</div><b>"+h(op.name)+"</b><small>"+(op.bot?"Bot":"Lawan")+'</small></div><div class="vs-mid" id="dzcd">VS</div><p class="vs-tip">{{bulb}} '+h(TIPS[Math.floor(Math.random()*TIPS.length)])+"</p></div>";snd("go")}
 
 function pcard(p,side){return'<div class="dz-p '+side+'" id="dzp'+side+'"><div class="dz-pa">'+avi(p.av)+'<b class="dz-ok" id="dzok'+side+'"'+(p.answered?"":" hidden")+'>✓</b></div><div class="dz-pi"><div class="dz-pn">'+h(p.name)+'</div><div class="dz-ps" id="dzs'+side+'" data-v="'+p.score+'">'+p.score+"</div></div></div>"}
 function dots(s){var o="";for(var k=0;k<s.n;k++){var c=k<s.hist.length?(s.hist[k]?"ok":"no"):k==s.qi&&s.st=="q"?"cur":"";o+='<i class="'+c+(k==s.n-1?" x2":"")+'"></i>'}return o}
 
-function qScreen(s){D.v="q";D.pk=null;D.qi=s.qi;var me=s.players[s.me],op=s.players[1-s.me],q=s.q;
+function qScreen(s){setPlay(1);D.v="q";D.pk=null;D.qi=s.qi;var me=s.players[s.me],op=s.players[1-s.me],q=s.q;
  R().innerHTML=shell('<div class="dz-bar"><button class="dz-back" data-d="quit">✕ Keluar</button><span class="dz-chip">'+(D.mode=="bot"?"{{robot}} Latihan":"{{globe}} Online"+(D.code?" · "+h(D.code):""))+"</span></div>"+
  '<div class="dz-hud">'+pcard(me,"me")+'<div class="dz-tm"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" class="tr"/><circle cx="32" cy="32" r="28" class="tf" id="dzring"/></svg><b id="dztn">'+Math.ceil(s.tLeft/1000)+"</b></div>"+pcard(op,"op")+"</div>"+
  '<div class="dz-dots" id="dzdots">'+dots(s)+"</div>"+
@@ -153,7 +153,7 @@ function reveal(s){var rv=s.rev,me=s.me,bs=$$(".dz-o");
  var d=document.getElementById("dzdots");if(d)d.innerHTML=dots(s)}
 
 function fcard(p,top,lbl){return'<div class="dz-fc'+(top?" top":"")+'">'+(top?'<span class="dz-cr">{{crown}}</span>':"")+'<div class="a">'+avi(p.av)+"</div><small>"+h(lbl)+'</small><div class="nm">'+h(p.name)+"</div><b>"+p.score+"</b></div>"}
-function endScreen(s){D.v="end";var me=s.players[s.me],op=s.players[1-s.me],nb=s.review.filter(function(r){return r.ok}).length;
+function endScreen(s){setPlay(0);D.v="end";var me=s.players[s.me],op=s.players[1-s.me],nb=s.review.filter(function(r){return r.ok}).length;
  var res=s.abort?"abort":me.score>op.score?"win":me.score<op.score?"lose":"draw";
  var T={win:["{{trophy}}","MENANG!","Keputusanmu cepat dan tepat. Kamu siap siaga!"],lose:["{{trend}}",op.score-me.score<120?"KALAH TIPIS":"KALAH","Baca pembahasannya, lalu tantang lagi!"],draw:["{{users}}","SERI!","Sama kuat. Tanding ulang untuk menentukan juara!"],abort:["{{plug}}","LAWAN KELUAR","Pertandingan berhenti karena lawan terputus."]}[res];
  if(!s.abort&&D.counted!=D.gid){D.counted=D.gid;if(res=="win"){PF.w++;PF.st++}else if(res=="lose"){PF.l++;PF.st=0}else{PF.d++;PF.st=0}PF.best=Math.max(PF.best,me.score);sv()}
