@@ -100,10 +100,8 @@ Aplikasi butuh server yang terus menyala (Duel online menyimpan room di memori),
 4. Setelah status **Live**, cek `https://<nama-service>.onrender.com/api/magma/status` harus berisi `"ok": true`.
 5. Render memberi HTTPS otomatis. Versi gratis "tidur" setelah 15 menit tanpa pengunjung; kunjungan pertama butuh sekitar 1 menit.
 
-`Dockerfile` juga disediakan untuk host berbasis Docker (opsional, tidak dipakai di Render dengan Language Python 3).
-
 ## Komponen dan dependensi
-- Python 3.12 (pustaka standar saja), lisensi PSF. Image Docker: `python:3.12-slim` (Docker Official Image, open source). Tidak ada library, framework, atau paket npm/pip pihak ketiga.
+- Python 3.12 (pustaka standar saja), lisensi PSF. Tidak ada library, framework, atau paket npm/pip pihak ketiga.
 - Frontend: HTML, CSS, JavaScript murni, tanpa library.
 - API eksternal: MAGMA Open API v2, PVMBG (data status gunung api).
 - Video edukasi diputar lewat YouTube embed (youtube-nocookie.com). Layanan ini proprietary; alternatif open source pengganti: video di-host sendiri dengan tag HTML5 `<video>`.
